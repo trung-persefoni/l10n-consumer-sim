@@ -4,5 +4,6 @@
   "app.login.button": "Log in",
   "app.nav.projects": "Projects",
   "app.error.notFound": "We couldn't find that page.",
-  "app.greeting": "Hello, {name}!"
+  "app.greeting": "Hello, {name}!",
+  "app.footer.copyright": "© {year} Acme Inc."
 }
