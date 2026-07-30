@@ -1,0 +1,9 @@
+{
+  "app.welcome": "Willkommen in {appName}",
+  "app.login.title": "Sign in to your account",
+  "app.login.button": "\"Log in\"",
+  "app.nav.projects": "Projects",
+  "app.error.notFound": "\"Wir konnten die Seite nicht finden.\"",
+  "app.greeting": "Hello, {name}!",
+  "app.footer.copyright": "© {year} Acme Inc."
+}
