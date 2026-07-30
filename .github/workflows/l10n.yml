@@ -1,0 +1,17 @@
+name: PSFNI Localization
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Persefoni-AI/eng-localization/packages/github-action@staging
+        with:
+          api_url: ${{ secrets.PSFNI_API_URL }}
+          token: ${{ secrets.PSFNI_TOKEN }}
+          upload_sources: 'true'
+          download_translations: 'true'
+          github_token: ${{ secrets.GITHUB_TOKEN }}

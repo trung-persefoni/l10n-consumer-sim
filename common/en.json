@@ -1,0 +1,8 @@
+{
+  "app.welcome": "Welcome to {appName}",
+  "app.login.title": "Sign in to your account",
+  "app.login.button": "Log in",
+  "app.nav.projects": "Projects",
+  "app.error.notFound": "We couldn't find that page.",
+  "app.greeting": "Hello, {name}!"
+}
