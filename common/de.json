@@ -1,5 +1,5 @@
 {
-  "app.welcome": "Willkommen in {appName}",
+  "app.welcome": "\"Willkommen in {appName}\"",
   "app.login.title": "Sign in to your account",
   "app.login.button": "\"Log in\"",
   "app.nav.projects": "Projects",
