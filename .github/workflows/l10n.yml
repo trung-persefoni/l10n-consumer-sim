@@ -1,17 +1,31 @@
 name: PSFNI Localization
+# Manual: the PSFNI API this tests against is a wrangler-dev instance exposed
+# through a short-lived tunnel, so the URL is a dispatch input.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      api_url:
+        description: Base URL of the PSFNI API
+        required: true
+      dryrun:
+        description: Log actions without writing
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write        # push the translations branch
+  pull-requests: write   # open the translations PR
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Persefoni-AI/eng-localization/packages/github-action@staging
+      - uses: trung-persefoni/localization-action@v1
         with:
-          api_url: ${{ secrets.PSFNI_API_URL }}
+          api_url: ${{ inputs.api_url }}
           token: ${{ secrets.PSFNI_TOKEN }}
           upload_sources: 'true'
           download_translations: 'true'
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          dryrun: ${{ inputs.dryrun }}
+          github_token: ${{ github.token }}
