@@ -28,4 +28,4 @@ jobs:
           upload_sources: 'true'
           download_translations: 'true'
           dryrun: ${{ inputs.dryrun }}
-          github_token: ${{ github.token }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
