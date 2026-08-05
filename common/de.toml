@@ -1,17 +1,17 @@
 ["app.welcome"]
-other = "\"Willkommen in {appName}\""
+other = "Willkommen in {appName}"
 
 ["app.login.title"]
-other = "Sign in to your account"
+other = "\"Willkommen in deinem Konto\""
 
 ["app.login.button"]
 other = "\"Log in\""
 
 ["app.nav.projects"]
-other = "Projects"
+other = "Projekte"
 
 ["app.error.notFound"]
-other = "\"Wir konnten die Seite nicht finden.\""
+other = "We couldn't find that page."
 
 ["app.greeting"]
 other = "Hello, {name}!"
