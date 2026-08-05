@@ -21,3 +21,6 @@ other = "© {year} Acme Inc."
 
 ["app.settings.title"]
 other = "Workspace settings"
+
+["app.settings.description"]
+other = "Descripción"
