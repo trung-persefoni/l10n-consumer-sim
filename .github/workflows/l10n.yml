@@ -1,6 +1,6 @@
 name: PSFNI Localization
-# Manual: the PSFNI API this tests against is a wrangler-dev instance exposed
-# through a short-lived tunnel, so the URL is a dispatch input.
+# Manual dispatch keeps the PSFNI API target explicit so the sandbox can test a
+# deployed staging Worker or a short-lived local tunnel.
 on:
   workflow_dispatch:
     inputs:
@@ -21,11 +21,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Ensure TOML consumer project exists
+        shell: bash
+        env:
+          PSFNI_API_URL: ${{ inputs.api_url }}
+          PSFNI_TOKEN: ${{ secrets.PSFNI_TOKEN }}
+        run: |
+          set -euo pipefail
+          projects="$(curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer ${PSFNI_TOKEN}" \
+            "${PSFNI_API_URL}/api/v1/projects")"
+          if jq -e '.projects | any(.identifier == "toml-consumer-sim")' \
+            >/dev/null <<<"${projects}"; then
+            echo "PSFNI project toml-consumer-sim already exists"
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error \
+            -X POST \
+            -H "Authorization: Bearer ${PSFNI_TOKEN}" \
+            -H 'Content-Type: application/json' \
+            --data '{"name":"TOML Consumer Sim","identifier":"toml-consumer-sim","source_language_id":"en","target_language_ids":["fr","de","es"]}' \
+            "${PSFNI_API_URL}/api/v1/projects"
       - uses: trung-persefoni/localization-action@v1
         with:
           api_url: ${{ inputs.api_url }}
           token: ${{ secrets.PSFNI_TOKEN }}
           upload_sources: 'true'
+          upload_translations: 'true'
           download_translations: 'true'
           dryrun: ${{ inputs.dryrun }}
           github_token: ${{ secrets.GITHUB_TOKEN }}

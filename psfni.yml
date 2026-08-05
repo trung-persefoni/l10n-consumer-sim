@@ -1,5 +1,5 @@
-project: sample
+project: toml-consumer-sim
 base_path: .
 files:
-  - source: common/en.json
-    translation: '%two_letters_code%.json'
+  - source: common/en.toml
+    translation: '%two_letters_code%.toml'

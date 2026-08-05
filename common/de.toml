@@ -1,0 +1,23 @@
+["app.welcome"]
+other = "\"Willkommen in {appName}\""
+
+["app.login.title"]
+other = "Sign in to your account"
+
+["app.login.button"]
+other = "\"Log in\""
+
+["app.nav.projects"]
+other = "Projects"
+
+["app.error.notFound"]
+other = "\"Wir konnten die Seite nicht finden.\""
+
+["app.greeting"]
+other = "Hello, {name}!"
+
+["app.footer.copyright"]
+other = "© {year} Acme Inc."
+
+["app.settings.title"]
+other = "Workspace settings"
