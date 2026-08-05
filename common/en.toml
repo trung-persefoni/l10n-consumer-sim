@@ -1,5 +1,5 @@
 ["app.welcome"]
-other = "Welcome to {appName}"
+other = "Welcome to {appName} New Update"
 
 ["app.login.title"]
 other = "Sign in to your account"
