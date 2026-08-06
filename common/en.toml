@@ -8,7 +8,7 @@ other = "Sign in to your account"
 other = "Log in"
 
 ["app.nav.projects"]
-other = "All Projects 2026"
+other = "All Projects 2026 for you"
 
 ["app.error.notFound"]
 other = "We couldn't find that page."
