@@ -47,7 +47,7 @@ jobs:
           api_url: ${{ inputs.api_url }}
           token: ${{ secrets.PSFNI_TOKEN }}
           upload_sources: 'true'
-          upload_translations: 'true'
+          upload_translations: 'false'
           download_translations: 'true'
           dryrun: ${{ inputs.dryrun }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
