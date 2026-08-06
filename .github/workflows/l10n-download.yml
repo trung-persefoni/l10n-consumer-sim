@@ -1,0 +1,36 @@
+name: PSFNI Download
+# Manual dispatch keeps the PSFNI API target explicit so the sandbox can test a
+# deployed staging Worker or a short-lived local tunnel.
+#
+# Downloads translations from the PSFNI platform and opens a PR with the
+# updated files. Split from the combined "PSFNI Localization" workflow so
+# upload and download can be triggered and audited independently.
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: Base URL of the PSFNI API
+        required: true
+      dryrun:
+        description: Log actions without writing
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write        # push the translations branch
+  pull-requests: write   # open the translations PR
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: trung-persefoni/localization-action@v1
+        with:
+          api_url: ${{ inputs.api_url }}
+          token: ${{ secrets.PSFNI_TOKEN }}
+          upload_sources: 'false'
+          upload_translations: 'false'
+          download_translations: 'true'
+          dryrun: ${{ inputs.dryrun }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}

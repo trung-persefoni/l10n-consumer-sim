@@ -1,6 +1,10 @@
-name: PSFNI Localization
+name: PSFNI Upload
 # Manual dispatch keeps the PSFNI API target explicit so the sandbox can test a
 # deployed staging Worker or a short-lived local tunnel.
+#
+# Uploads source strings and any local translation files to the PSFNI
+# platform. Split from the combined "PSFNI Localization" workflow so upload
+# and download can be triggered and audited independently.
 on:
   workflow_dispatch:
     inputs:
@@ -13,11 +17,10 @@ on:
         default: 'false'
 
 permissions:
-  contents: write        # push the translations branch
-  pull-requests: write   # open the translations PR
+  contents: read
 
 jobs:
-  sync:
+  upload:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,6 +51,6 @@ jobs:
           token: ${{ secrets.PSFNI_TOKEN }}
           upload_sources: 'true'
           upload_translations: 'true'
-          download_translations: 'true'
+          download_translations: 'false'
           dryrun: ${{ inputs.dryrun }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
