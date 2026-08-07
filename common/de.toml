@@ -1,14 +1,5 @@
-["app.welcome"]
-other = "Willkommen in {appName} de updated 2nd"
-
-["app.login.title"]
-other = "\"Willkommen in deinem Konto\""
-
 ["app.login.button"]
 other = "\"Log in\""
-
-["app.nav.projects"]
-other = "Projekte"
 
 ["app.error.notFound"]
 other = "We couldn't find that page."
