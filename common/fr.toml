@@ -9,12 +9,3 @@ other = "Se connecter"
 
 ["app.nav.projects"]
 other = "Projets"
-
-["app.error.notFound"]
-other = "\"Nous n'avons pas trouvé cette page.\""
-
-["app.greeting"]
-other = "Hello, {name}!"
-
-["app.footer.copyright"]
-other = "© {year} Acme Inc."
