@@ -2,13 +2,10 @@
 other = "Bienvenido a {appName}"
 
 ["app.login.title"]
-other = "Sign in to your account"
+other = "Sign in a tu cuenta existente"
 
 ["app.login.button"]
 other = "¡Entra!"
-
-["app.nav.projects"]
-other = "Projects"
 
 ["app.error.notFound"]
 other = "No pudimos encontrar esa página."
